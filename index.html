@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포켓몬 다트 포획 미니게임</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <main class="glass-panel">
+      <div class="form-container">
+        <!-- 1. 포켓몬 등급 -->
+        <div class="form-group">
+          <label for="pokemon-tier">포켓몬 등급</label>
+          <select id="pokemon-tier">
+            <option value="200">기본 포켓몬 (1점)</option>
+            <option value="150">1진화 포켓몬 (2점)</option>
+            <option value="100">2진화 포켓몬 (3점)</option>
+            <option value="50">전설 포켓몬 (5점)</option>
+          </select>
+        </div>
+
+        <!-- 2. 볼 (첫 번째 다트) -->
+        <div class="form-group">
+          <label for="dart-ball">1. 볼 종류 (다트 1)</label>
+          <select id="dart-ball">
+            <option value="master">마스터볼 (10점 칸)</option>
+            <option value="2.0">하이퍼볼 (9~8점 칸)</option>
+            <option value="1.5">수퍼볼 (7~5점 칸)</option>
+            <option value="1.0" selected>몬스터볼 (4~1점 칸)</option>
+            <option value="0.8">장외 (다트 미스)</option>
+          </select>
+        </div>
+
+        <!-- 3. 남은 HP (두 번째 다트) -->
+        <div class="form-group">
+          <label for="dart-hp">2. 남은 HP (다트 2)</label>
+          <select id="dart-hp">
+            <option value="10">10% 남음 (10점 칸)</option>
+            <option value="25">25% 남음 (9~8점 칸)</option>
+            <option value="50">50% 남음 (7~5점 칸)</option>
+            <option value="75">75% 남음 (4~1점 칸)</option>
+            <option value="100" selected>장외 (다트 미스 - 100%)</option>
+          </select>
+        </div>
+
+        <!-- 4. 상태이상 (세 번째 다트) -->
+        <div class="form-group">
+          <label for="dart-status">3. 상태이상 (다트 3)</label>
+          <select id="dart-status">
+            <option value="2.5">얼음 (10점 칸)</option>
+            <option value="2.0">잠듦 (9~8점 칸)</option>
+            <option value="1.5">맹독 (7~5점 칸)</option>
+            <option value="1.2">혼란 (4~1점 칸)</option>
+            <option value="1.0" selected>장외 (다트 미스 - 없음)</option>
+          </select>
+        </div>
+
+        <button id="catch-btn" class="primary-btn">가라 몬스터볼!</button>
+      </div>
+
+      <div class="animation-container">
+        <!-- Probability info -->
+        <div id="prob-display" class="prob-display hidden">포획 확률: <span id="prob-text">0.00%</span></div>
+        
+        <!-- Pokemon Info -->
+        <div id="pokemon-info" class="pokemon-info">
+          <div class="hp-status-bar">
+            <span class="hp-label">HP</span>
+            <div class="hp-bar-container">
+              <div class="hp-bar" id="hp-bar-fill" style="width: 100%;"></div>
+            </div>
+            <span class="hp-text" id="hp-text">100%</span>
+            <div class="status-badge hidden" id="status-badge"></div>
+          </div>
+          <div class="pokemon-silhouette">
+            <img src="squirtle.png" alt="포켓몬 실루엣" id="pokemon-img" />
+          </div>
+        </div>
+
+        <!-- Scene -->
+        <div class="scene">
+          <!-- Pokeball sprite (using CSS styling to create a pokeball shape) -->
+          <div id="pokeball" class="pokeball pokeball-default">
+            <div class="pokeball-top"></div>
+            <div class="pokeball-button"></div>
+          </div>
+          <!-- Pokemon simple effect (e.g., star/smoke) -->
+          <div id="capture-effect" class="effect hidden"></div>
+        </div>
+
+        <!-- Result announcement -->
+        <div id="result-message" class="result-message hidden">
+          여기에 결과가 나옵니다.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
