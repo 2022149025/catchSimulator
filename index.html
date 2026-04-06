@@ -28,9 +28,9 @@
           <select id="dart-ball">
             <option value="master">마스터볼 (10점 칸)</option>
             <option value="2.0">하이퍼볼 (9~8점 칸)</option>
-            <option value="1.5">수퍼볼 (7~5점 칸)</option>
+            <option value="1.5">슈퍼볼 (7~5점 칸)</option>
             <option value="1.0" selected>몬스터볼 (4~1점 칸)</option>
-            <option value="0.8">장외 (다트 미스)</option>
+            <option value="0.8">울트라볼 (장외)</option>
           </select>
         </div>
 
@@ -42,7 +42,7 @@
             <option value="25">25% 남음 (9~8점 칸)</option>
             <option value="50">50% 남음 (7~5점 칸)</option>
             <option value="75">75% 남음 (4~1점 칸)</option>
-            <option value="100" selected>장외 (다트 미스 - 100%)</option>
+            <option value="100" selected>100% (장외)</option>
           </select>
         </div>
 
@@ -54,7 +54,7 @@
             <option value="2.0">잠듦 (9~8점 칸)</option>
             <option value="1.5">맹독 (7~5점 칸)</option>
             <option value="1.2">혼란 (4~1점 칸)</option>
-            <option value="1.0" selected>장외 (다트 미스 - 없음)</option>
+            <option value="1.0" selected>없음 (장외)</option>
           </select>
         </div>
 
@@ -86,6 +86,12 @@
           <div id="pokeball" class="pokeball pokeball-default">
             <div class="pokeball-top"></div>
             <div class="pokeball-button"></div>
+            <div class="ultra-decor hidden">
+              <div class="ultra-spike top-left"></div>
+              <div class="ultra-spike top-right"></div>
+              <div class="ultra-spike bottom-left"></div>
+              <div class="ultra-spike bottom-right"></div>
+            </div>
           </div>
           <!-- Pokemon simple effect (e.g., star/smoke) -->
           <div id="capture-effect" class="effect hidden"></div>

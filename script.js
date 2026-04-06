@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const probDisplay = document.getElementById('prob-display');
   const probText = document.getElementById('prob-text');
   const pokeball = document.getElementById('pokeball');
+  const ultraDecor = document.querySelector('.ultra-decor');
   const captureEffect = document.getElementById('capture-effect');
   const resultMessage = document.getElementById('result-message');
   
@@ -31,11 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   ballSelect.addEventListener('change', () => {
-    pokeball.classList.remove('pokeball-default', 'pokeball-super', 'pokeball-hyper', 'pokeball-master');
+    pokeball.classList.remove('pokeball-default', 'pokeball-super', 'pokeball-hyper', 'pokeball-master', 'pokeball-ultra');
+    ultraDecor.classList.add('hidden');
     const val = ballSelect.value;
     if (val === 'master') pokeball.classList.add('pokeball-master');
     else if (val === '2.0') pokeball.classList.add('pokeball-hyper');
     else if (val === '1.5') pokeball.classList.add('pokeball-super');
+    else if (val === '0.8') {
+      pokeball.classList.add('pokeball-ultra');
+      ultraDecor.classList.remove('hidden');
+    }
     else pokeball.classList.add('pokeball-default');
   });
 

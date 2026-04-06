@@ -363,6 +363,57 @@ select option {
   box-shadow: 52px 0 0 #f472b6;
 }
 
+/* Ultraball (Beast Ball) */
+.pokeball-ultra {
+  background: 
+    radial-gradient(circle at 50% 50%, transparent 35px, #38bdf8 35px, #38bdf8 39px, transparent 39px),
+    linear-gradient(0deg, transparent 48%, #38bdf8 48%, #38bdf8 52%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, #38bdf8 48%, #38bdf8 52%, transparent 52%),
+    #1e3a8a;
+}
+.pokeball-ultra .pokeball-top {
+  background: transparent;
+}
+
+/* Hidden class for decorations */
+.ultra-decor.hidden {
+  display: none;
+}
+.ultra-decor {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3; /* Above button and belt */
+}
+.ultra-spike {
+  position: absolute;
+  background: #facc15;
+  border: 3px solid #222224;
+  width: 24px;
+  height: 50px;
+  border-radius: 50% 50% 20% 20% / 80% 80% 20% 20%;
+  box-shadow: inset 2px 2px 5px rgba(255,255,255,0.4);
+}
+.ultra-spike.top-left {
+  top: -12px; left: 2px;
+  transform: rotate(-35deg);
+}
+.ultra-spike.top-right {
+  top: -12px; right: 2px;
+  transform: rotate(35deg);
+}
+.ultra-spike.bottom-left {
+  bottom: -12px; left: 2px;
+  transform: rotate(-145deg);
+}
+.ultra-spike.bottom-right {
+  bottom: -12px; right: 2px;
+  transform: rotate(145deg);
+}
+
+
 .pokeball-button {
   width: 30px;
   height: 30px;
